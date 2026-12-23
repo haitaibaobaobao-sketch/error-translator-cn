@@ -1,0 +1,70 @@
+{
+  "name": "error-translator-cn",
+  "displayName": "报错中文翻译",
+  "description": "选中报错信息（或编辑器里有红波浪线报错），一键翻译成中文大白话：哪里错了、为什么、怎么解决。用你自己的 DeepSeek API Key。",
+  "version": "1.0.0",
+  "publisher": "xiaomao-lolita",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/haitaibaobaobao-sketch/error-translator-cn"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Education"
+  ],
+  "keywords": [
+    "报错",
+    "中文",
+    "翻译",
+    "error",
+    "deepseek",
+    "ai"
+  ],
+  "activationEvents": [
+    "onCommand:errorTranslator.translate"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "errorTranslator.translate",
+        "title": "翻译这段报错（中文大白话）",
+        "category": "报错中文翻译"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "errorTranslator.translate",
+          "when": "editorHasSelection",
+          "group": "z_commands@9"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "报错中文翻译",
+      "properties": {
+        "errorTranslator.apiKey": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "大模型 API Key。默认用 DeepSeek：去 [platform.deepseek.com](https://platform.deepseek.com) 注册 → API keys → 创建一个填这里。"
+        },
+        "errorTranslator.baseUrl": {
+          "type": "string",
+          "default": "https://api.deepseek.com",
+          "description": "接口地址（任何 OpenAI 兼容接口都行）"
+        },
+        "errorTranslator.model": {
+          "type": "string",
+          "default": "deepseek-chat",
+          "description": "模型名"
+        }
+      }
+    }
+  }
+}
